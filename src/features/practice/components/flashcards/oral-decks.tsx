@@ -80,7 +80,7 @@ export default function OralDecks() {
 				{t("oral.intro")}
 			</p>
 
-			<div className="mt-8">
+			<div className="mt-8 rounded-2xl border border-border p-4">
 				<SwitchRow
 					title={t("oral.asAskedTitle")}
 					description={t("oral.asAskedDescription")}

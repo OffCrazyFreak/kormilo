@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { toast } from "sonner";
 import { useTranslations } from "use-intl";
 import {
@@ -7,7 +7,10 @@ import {
 	saveReminderSettings,
 } from "@/features/account/server/reminders/reminder.functions";
 import { subscribeToPush } from "@/features/account/utils/push-subscription";
-import type { SaveReminderInput } from "@/features/account/utils/reminder-schema";
+import type {
+	IReminderSettings,
+	SaveReminderInput,
+} from "@/features/account/utils/reminder-schema";
 import useAppLocale from "@/lib/i18n/use-app-locale";
 import { unsubscribeFromPush } from "@/lib/pwa/push-support";
 import {
@@ -39,11 +42,24 @@ export default function useReminderSettings() {
 	const save = useMutation({
 		mutationFn: (input: SaveReminderInput) =>
 			saveReminderSettings({ data: input }),
-		onSuccess: () =>
-			Promise.all([
+		onSuccess: (_result, input) => {
+			// Kept even if the refetch below fails, so the next change is judged against what is saved.
+			queryClient.setQueryData<IReminderSettings>(
+				SETTINGS_KEY,
+				(old) =>
+					old && {
+						...old,
+						enabled: input.enabled,
+						timeOfDay: input.timeOfDay,
+						timeZone: input.timeZone,
+					},
+			);
+
+			return Promise.all([
 				queryClient.invalidateQueries({ queryKey: SETTINGS_KEY }),
 				queryClient.invalidateQueries({ queryKey: SUBSCRIBED_HERE_KEY }),
-			]),
+			]);
+		},
 		onError: () => toast.error(t("failed")),
 		retry: false,
 	});
@@ -51,6 +67,9 @@ export default function useReminderSettings() {
 	// One change at a time, from the first tap until the save has settled, so the controls stay locked while a subscription is being made.
 	const [busy, setBusy] = useState(false);
 	const busyRef = useRef(false);
+
+	// Every save, switch or time, joins this chain, so a time chosen meanwhile starts only after the one in flight has finished.
+	const lastSave = useRef<Promise<void>>(Promise.resolve());
 
 	async function exclusively(task: () => Promise<void>) {
 		if (busyRef.current) {
@@ -60,12 +79,14 @@ export default function useReminderSettings() {
 		busyRef.current = true;
 		setBusy(true);
 
-		try {
-			await task();
-		} finally {
+		const running = task().finally(() => {
 			busyRef.current = false;
 			setBusy(false);
-		}
+		});
+
+		lastSave.current = running.catch(() => undefined);
+
+		await running;
 	}
 
 	async function turnOff(base: ReminderBase) {
@@ -136,10 +157,11 @@ export default function useReminderSettings() {
 		}
 	}
 
+	// Read from the cache, not from the render this ran in, so a time chosen while another save was running is judged against what is saved now.
 	async function changeTimeOfDay(timeOfDay: string) {
-		const current = settings.data;
+		const current = queryClient.getQueryData<IReminderSettings>(SETTINGS_KEY);
 
-		if (!current?.enabled) {
+		if (!current?.enabled || current.timeOfDay === timeOfDay) {
 			return;
 		}
 
@@ -156,13 +178,34 @@ export default function useReminderSettings() {
 			);
 	}
 
+	// Only the newest time is saved: older ones that are still waiting find a newer one and step aside, but every caller waits for its turn.
+	const newestTime = useRef<string | null>(null);
+
+	function setTimeOfDay(timeOfDay: string): Promise<void> {
+		newestTime.current = timeOfDay;
+
+		return lastSave.current.then(() => {
+			if (newestTime.current !== timeOfDay) {
+				return;
+			}
+
+			newestTime.current = null;
+
+			return exclusively(() => changeTimeOfDay(timeOfDay));
+		});
+	}
+
+	const cancelTimeChange = useCallback(() => {
+		newestTime.current = null;
+	}, []);
+
 	return {
 		settings: settings.data,
 		loading: settings.isPending,
 		failed: settings.isError,
 		saving: busy || save.isPending,
 		setEnabled: (enabled: boolean) => exclusively(() => changeEnabled(enabled)),
-		setTimeOfDay: (timeOfDay: string) =>
-			exclusively(() => changeTimeOfDay(timeOfDay)),
+		setTimeOfDay,
+		cancelTimeChange,
 	};
 }

@@ -9,7 +9,7 @@ import {
 	SPEED_ZONE_M,
 } from "@/components/custom/visuals/coast-distance/coast-rules";
 import CoastScene from "@/components/custom/visuals/coast-distance/coast-scene";
-import LengthSlider from "@/components/custom/visuals/coast-distance/length-slider";
+import LabelledSlider from "@/components/custom/visuals/shared/labelled-slider";
 import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
 	readBoolean,
@@ -49,7 +49,13 @@ export default function CoastDistance({
 
 	return (
 		<div className="space-y-4">
-			<LengthSlider value={value} onChange={setValue} />
+			<LabelledSlider
+				label={t("lengthSlider")}
+				value={value}
+				{...LENGTH_RANGE}
+				display={`${value} m`}
+				onChange={setValue}
+			/>
 
 			<div className="grid gap-4 md:grid-cols-2 md:items-start">
 				<CoastScene

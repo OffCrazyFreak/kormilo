@@ -7,6 +7,8 @@ import {
 import useViewerHint from "@/lib/auth/use-viewer-hint";
 import { clearViewerHint, saveViewerHint } from "@/lib/auth/viewer-hint";
 
+const RETRY_DELAYS_MS = [2_000, 6_000, 15_000];
+
 interface ISessionStatusProviderProps {
 	children: ReactNode;
 }
@@ -32,7 +34,28 @@ function useViewerState(): ViewerState {
 		}
 	}, [settled, signedInName, signedInImage]);
 
-	if (session.isPending) {
+	// A check that failed before any answer says nothing about sign-out either, so it is asked again a few times instead of waiting for the next focus.
+	const unanswered = Boolean(session.error) && !user;
+	const { refetch } = session;
+
+	useEffect(() => {
+		if (!unanswered) {
+			return;
+		}
+
+		const timers = RETRY_DELAYS_MS.map((delay) =>
+			window.setTimeout(() => void refetch(), delay),
+		);
+
+		return () => {
+			for (const timer of timers) {
+				window.clearTimeout(timer);
+			}
+		};
+	}, [unanswered, refetch]);
+
+	// Meanwhile a remembered viewer keeps the account spot instead of being shown as signed out.
+	if (session.isPending || (unanswered && hint !== null)) {
 		return { status: "loading", hint };
 	}
 

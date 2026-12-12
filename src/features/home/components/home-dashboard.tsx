@@ -107,6 +107,7 @@ export default function HomeDashboard({
 									? readinessNow.weakest.id
 									: undefined
 							}
+							startHere={readinessNow.weakest?.label === "premalo-podataka"}
 						/>
 					)}
 

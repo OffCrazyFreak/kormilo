@@ -7,5 +7,15 @@
 		"label": "Wo legst du die Prüfung ab?",
 		"hint": "Wir zeigen dir, was Teilnehmende aus diesem Amt berichten.",
 		"unknown": "Weiß ich noch nicht"
+	},
+	"passed": {
+		"title": "Prüfung bestanden",
+		"description": "Beendet den Countdown bis zur Prüfung, die Erfassung der Lerntage und die Erinnerungen."
+	},
+	"examDate": {
+		"label": "Prüfungsdatum",
+		"hint": "Wenn du es schon kennst, zählen wir, wie viele Tage noch bleiben.",
+		"placeholder": "Datum wählen",
+		"clear": "Datum entfernen"
 	}
 }

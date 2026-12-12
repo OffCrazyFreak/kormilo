@@ -40,11 +40,7 @@
 		"detail": {
 			"A": "Od 15 godina. Brodica do 7 m i 15 kW, do 6 NM od obale.",
 			"B": "Od 16 godina. Brodice do 15 m i jahte do 18 m, do 12 NM. Pokriva i sve iz A."
-		},
-		"examDate": "Datum ispita",
-		"examDateHint": "Ako ga već znaš, računamo koliko je dana ostalo.",
-		"passed": "Ispit je položen",
-		"passedHint": "Završava odbrojavanje do ispita i praćenje dana učenja."
+		}
 	},
 	"levelSheet": {
 		"title": "Za koju kategoriju učiš?",

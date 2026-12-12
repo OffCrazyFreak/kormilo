@@ -9,8 +9,8 @@ import {
 	quadrantsAt,
 	reciprocal,
 } from "@/components/custom/visuals/compass-course-calculator/course-math";
-import CourseSlider from "@/components/custom/visuals/compass-course-calculator/course-slider";
 import RoseDial from "@/components/custom/visuals/compass-course-calculator/rose-dial";
+import LabelledSlider from "@/components/custom/visuals/shared/labelled-slider";
 import StatusBox from "@/components/custom/visuals/shared/status-box";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
 import {
@@ -117,7 +117,7 @@ export default function CompassCourseCalculator({
 			</div>
 
 			<div className="space-y-4">
-				<CourseSlider
+				<LabelledSlider
 					label={conversion ? t("sliders.trueCourse") : t("sliders.course")}
 					value={course}
 					min={COURSE_RANGE.min}
@@ -128,7 +128,7 @@ export default function CompassCourseCalculator({
 
 				{conversion ? (
 					<>
-						<CourseSlider
+						<LabelledSlider
 							label={t("sliders.variation")}
 							value={variationValue}
 							min={CORRECTION_RANGE.min}
@@ -136,7 +136,7 @@ export default function CompassCourseCalculator({
 							display={formatCorrection(variationValue, format)}
 							onChange={setVariation}
 						/>
-						<CourseSlider
+						<LabelledSlider
 							label={t("sliders.deviation")}
 							value={deviationValue}
 							min={CORRECTION_RANGE.min}
@@ -167,7 +167,7 @@ export default function CompassCourseCalculator({
 							{t("conversionNote")}
 						</p>
 
-						<CourseSlider
+						<LabelledSlider
 							label={t("sliders.drift")}
 							value={drift}
 							min={-20}

@@ -19,6 +19,8 @@ export default function SubjectRow({ subject, weakest }: ISubjectRowProps) {
 		course.subjectLabels[id as ReadinessSubjectId] ?? id;
 
 	const t = useTranslations("readiness");
+	// A subject that is already ready is never the one to work on.
+	const flagged = weakest && subject.label !== "spreman";
 	const measured =
 		subject.label !== "premalo-podataka" && subject.accuracy !== null;
 
@@ -26,7 +28,7 @@ export default function SubjectRow({ subject, weakest }: ISubjectRowProps) {
 		<li
 			className={cn(
 				"rounded-xl px-3 py-2.5",
-				weakest && "bg-[#fff6e6] ring-1 ring-[#ffb43c]/60 dark:bg-[#3a2a0c]",
+				flagged && "bg-[#fff6e6] ring-1 ring-[#ffb43c]/60 dark:bg-[#3a2a0c]",
 			)}
 		>
 			<div className="flex items-baseline justify-between gap-3 text-[0.92rem]">
@@ -58,9 +60,11 @@ export default function SubjectRow({ subject, weakest }: ISubjectRowProps) {
 			</div>
 
 			<p className="mt-2 text-[0.8rem] text-muted-foreground">
-				{weakest && (
+				{flagged && (
 					<span className="font-semibold text-[#a35f00] dark:text-[#ffd48a]">
-						{t("weakest")}{" "}
+						{t(
+							subject.label === "premalo-podataka" ? "startHere" : "weakest",
+						)}{" "}
 					</span>
 				)}
 				{t(`label.${subject.label}`)}

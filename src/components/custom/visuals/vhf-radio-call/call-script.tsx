@@ -10,6 +10,7 @@ import {
 	type ICallFields,
 } from "@/components/custom/visuals/vhf-radio-call/call-scripts";
 import RadioFace from "@/components/custom/visuals/vhf-radio-call/radio-face";
+import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
 interface ICallScriptProps {
@@ -58,13 +59,13 @@ export default function CallScript({ call }: ICallScriptProps) {
 							className="text-[0.8rem]"
 						>
 							{fieldLabel(field)}
-							<input
+							<Input
 								id={`${formId}-${field}`}
 								value={fields[field]}
 								onChange={(event) =>
 									setFields({ ...fields, [field]: event.target.value })
 								}
-								className="mt-1 min-h-10 w-full rounded-lg border border-ink/20 bg-paper px-2 text-[0.88rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
+								className="mt-1 h-10 rounded-lg border-ink/20 bg-paper px-2 text-[0.88rem] shadow-none md:text-[0.88rem] dark:bg-paper"
 							/>
 						</label>
 					))}

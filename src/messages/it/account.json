@@ -18,6 +18,8 @@
 		"description": "Ogni giorno ti mandiamo una notifica per tornare a studiare, finché non superi l'esame. Puoi cambiare l'ora o spegnerla quando vuoi.",
 		"switchLabel": "Promemoria giornaliero",
 		"timeLabel": "Ora del promemoria",
+		"hoursLabel": "Ore",
+		"minutesLabel": "Minuti",
 		"timeZone": "L'ora vale nel tuo fuso orario: {zone}.",
 		"on": "Il promemoria arriva ogni giorno alle {time}.",
 		"unsupported": "Questo browser non supporta le notifiche.",

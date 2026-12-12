@@ -6,7 +6,9 @@
 	"readiness": {
 		"title": "Exam readiness",
 		"weakest": "Weakest: <accent>{subject}</accent>",
-		"practiseWeakest": "Practise the weakest"
+		"startHere": "Start here: <accent>{subject}</accent>",
+		"practiseWeakest": "Practise the weakest",
+		"practiseFirst": "Practise this first"
 	},
 	"stats": {
 		"title": "Coverage and accuracy",

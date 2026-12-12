@@ -5,7 +5,7 @@ import { createPushSender } from "@/features/account/server/reminders/push-sende
 import { sendDueReminders } from "@/features/account/server/reminders/send-due-reminders.server";
 import { getVapidConfig } from "@/features/account/server/reminders/vapid.server";
 
-// Called by the scheduled function in netlify/functions every half hour.
+// Called by the scheduled function in netlify/functions every 15 minutes.
 export const Route = createFileRoute("/api/reminders/run")({
 	server: {
 		handlers: {

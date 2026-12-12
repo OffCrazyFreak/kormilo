@@ -104,7 +104,7 @@
 			"title": "Consegnare l'esame?",
 			"answered": "Risposte date: {answered} su {total}.",
 			"unanswered": "{unanswered, plural, one {# domanda è senza risposta} other {# domande sono senza risposta}}. Una domanda senza risposta conta come errata.",
-			"flagged": "{flagged, plural, one {# domanda è segnata} other {# domande sono segnate}}. Una domanda senza risposta conta come errata.",
+			"flagged": "{flagged, plural, one {# domanda è segnata} other {# domande sono segnate}}.",
 			"unansweredAndFlagged": "{unanswered, plural, one {# domanda è senza risposta} other {# domande sono senza risposta}}, e {flagged, plural, one {# domanda è segnata} other {# domande sono segnate}}. Una domanda senza risposta conta come errata.",
 			"final": "Dopo la consegna le risposte non si possono più cambiare.",
 			"cancel": "Continua l'esame",

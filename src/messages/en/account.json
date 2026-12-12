@@ -18,6 +18,8 @@
 		"description": "Every day we send you a notification to come back and study, until you pass the exam. You can change the time or switch it off any time.",
 		"switchLabel": "Daily reminder",
 		"timeLabel": "Reminder time",
+		"hoursLabel": "Hours",
+		"minutesLabel": "Minutes",
 		"timeZone": "The time follows your timezone: {zone}.",
 		"on": "The reminder arrives every day at {time}.",
 		"unsupported": "This browser does not support notifications.",

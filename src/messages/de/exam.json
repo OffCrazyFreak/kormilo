@@ -104,7 +104,7 @@
 			"title": "Prüfung abgeben?",
 			"answered": "{answered} von {total} beantwortet.",
 			"unanswered": "{unanswered, plural, one {# Frage ist} other {# Fragen sind}} unbeantwortet. Eine unbeantwortete Frage zählt als falsch.",
-			"flagged": "{flagged, plural, one {# Frage ist markiert} other {# Fragen sind markiert}}. Eine unbeantwortete Frage zählt als falsch.",
+			"flagged": "{flagged, plural, one {# Frage ist markiert} other {# Fragen sind markiert}}.",
 			"unansweredAndFlagged": "{unanswered, plural, one {# Frage ist} other {# Fragen sind}} unbeantwortet, und {flagged, plural, one {# Frage ist markiert} other {# Fragen sind markiert}}. Eine unbeantwortete Frage zählt als falsch.",
 			"final": "Nach dem Abgeben kannst du die Antworten nicht mehr ändern.",
 			"cancel": "Prüfung fortsetzen",

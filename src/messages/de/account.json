@@ -18,6 +18,8 @@
 		"description": "Jeden Tag schicken wir dir eine Benachrichtigung, damit du weiterlernst, bis du die Prüfung bestanden hast. Du kannst die Uhrzeit ändern oder sie jederzeit ausschalten.",
 		"switchLabel": "Tägliche Erinnerung",
 		"timeLabel": "Uhrzeit der Erinnerung",
+		"hoursLabel": "Stunden",
+		"minutesLabel": "Minuten",
 		"timeZone": "Die Uhrzeit gilt in deiner Zeitzone: {zone}.",
 		"on": "Die Erinnerung kommt jeden Tag um {time}.",
 		"unsupported": "Dieser Browser unterstützt keine Benachrichtigungen.",

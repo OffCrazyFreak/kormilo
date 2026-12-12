@@ -17,6 +17,7 @@ export default function ReadinessCard({ readiness }: IReadinessCardProps) {
 		readiness.subjects.length > 1 && readiness.weakest !== null;
 
 	const weakest = readiness.weakest;
+	const startHere = weakest?.label === "premalo-podataka";
 
 	return (
 		<section
@@ -58,7 +59,7 @@ export default function ReadinessCard({ readiness }: IReadinessCardProps) {
 							length: 10,
 						}}
 					>
-						{t("practiseWeakest")}
+						{t(startHere ? "practiseFirst" : "practiseWeakest")}
 					</Link>
 				</Button>
 			)}

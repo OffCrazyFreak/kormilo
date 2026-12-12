@@ -19,6 +19,7 @@
 		"lastDaysHint": "Questo è ciò che serve di più negli ultimi giorni.",
 		"reviewDue": "Ripassa ciò che è in scadenza ({count, plural, one {{count} domanda} other {{count} domande}})",
 		"weakestSubject": "Esercitati sulla materia più debole",
+		"firstSubject": "Esercitati prima su una materia senza risultati",
 		"warmUp": "Dieci domande per scaldarti",
 		"mockExam": "Una simulazione d'esame",
 		"oralCards": "Schede per l'orale",
@@ -35,7 +36,8 @@
 	"readiness": {
 		"title": "Preparazione",
 		"overall": "Totale:",
-		"practiseWeakest": "Esercitati sui punti più deboli"
+		"practiseWeakest": "Esercitati sui punti più deboli",
+		"practiseFirst": "Esercitati prima su questo"
 	},
 	"today": {
 		"title": "OGGI",

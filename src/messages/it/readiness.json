@@ -1,7 +1,7 @@
 {
 	"explainer": {
 		"title": "Come calcoliamo?",
-		"text": "Per ogni materia guardiamo le tue ultime 20 prime risposte negli esercizi e nella simulazione d'esame (le domande dentro le lezioni non contano) e quante domande hai già visto. La valutazione è «Ci sei» con almeno l'85% di risposte corrette e l'80% di domande viste. L'esame si sostiene materia per materia, quindi la valutazione complessiva segue la materia più debole."
+		"text": "Per ogni materia guardiamo le tue ultime 20 prime risposte negli esercizi e nella simulazione d'esame (le domande dentro le lezioni non contano) e quante domande hai già visto. La valutazione è «Ci sei» con almeno l'85% di risposte corrette e l'80% di domande viste. L'esame si sostiene materia per materia, quindi la valutazione complessiva segue la materia più debole e diventa «Ci sei» solo quando ogni materia è misurata, con almeno {min} risposte."
 	},
 	"label": {
 		"premalo-podataka": "Dati insufficienti",
@@ -11,5 +11,6 @@
 	},
 	"accuracy": "{percent}%",
 	"target": "Obiettivo per «Ci sei»",
-	"weakest": "La più debole."
+	"weakest": "La più debole.",
+	"startHere": "Inizia da qui."
 }

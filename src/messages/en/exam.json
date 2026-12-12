@@ -104,7 +104,7 @@
 			"title": "Submit the exam?",
 			"answered": "{answered} of {total} answered.",
 			"unanswered": "{unanswered, plural, one {# question is} other {# questions are}} unanswered. An unanswered question counts as wrong.",
-			"flagged": "{flagged, plural, one {# question is flagged} other {# questions are flagged}}. An unanswered question counts as wrong.",
+			"flagged": "{flagged, plural, one {# question is flagged} other {# questions are flagged}}.",
 			"unansweredAndFlagged": "{unanswered, plural, one {# question is} other {# questions are}} unanswered, and {flagged, plural, one {# question is flagged} other {# questions are flagged}}. An unanswered question counts as wrong.",
 			"final": "After you submit, answers can no longer be changed.",
 			"cancel": "Continue exam",

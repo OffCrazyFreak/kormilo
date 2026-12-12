@@ -7,5 +7,15 @@
 		"label": "Gdje polažeš ispit?",
 		"hint": "Pokazat ćemo što kandidati javljaju iz tog ureda.",
 		"unknown": "Ne znam još"
+	},
+	"passed": {
+		"title": "Ispit je položen",
+		"description": "Završava odbrojavanje do ispita, praćenje dana učenja i podsjetnike."
+	},
+	"examDate": {
+		"label": "Datum ispita",
+		"hint": "Ako ga već znaš, računamo koliko je dana ostalo.",
+		"placeholder": "Odaberi datum",
+		"clear": "Makni datum"
 	}
 }

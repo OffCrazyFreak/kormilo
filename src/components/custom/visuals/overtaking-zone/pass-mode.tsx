@@ -1,7 +1,6 @@
 import { useAnimationFrame, useInView } from "motion/react";
 import { useRef, useState } from "react";
 import { useTranslations } from "use-intl";
-import CourseSlider from "@/components/custom/visuals/compass-course-calculator/course-slider";
 import {
 	type OwnKind,
 	passIsClear,
@@ -12,6 +11,7 @@ import OvertakingScene from "@/components/custom/visuals/overtaking-zone/overtak
 import OvertakingVerdict, {
 	type VerdictId,
 } from "@/components/custom/visuals/overtaking-zone/overtaking-verdict";
+import LabelledSlider from "@/components/custom/visuals/shared/labelled-slider";
 import PlayToggle from "@/components/custom/visuals/shared/play-toggle";
 import { useAutoplay } from "@/components/custom/visuals/shared/use-autoplay";
 
@@ -73,7 +73,7 @@ export default function PassMode({ ownKind }: IPassModeProps) {
 				<div className="flex items-end gap-3">
 					<PlayToggle playing={playing} onToggle={() => setPlaying(!playing)} />
 					<div className="min-w-0 flex-1">
-						<CourseSlider
+						<LabelledSlider
 							label={t("pass.slider")}
 							value={Math.round(progress * 100)}
 							min={0}

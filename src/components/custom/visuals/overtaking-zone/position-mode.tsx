@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useTranslations } from "use-intl";
-import CourseSlider from "@/components/custom/visuals/compass-course-calculator/course-slider";
 import {
 	type OwnKind,
 	orbitPose,
@@ -8,6 +7,7 @@ import {
 } from "@/components/custom/visuals/overtaking-zone/overtaking-geometry";
 import OvertakingScene from "@/components/custom/visuals/overtaking-zone/overtaking-scene";
 import OvertakingVerdict from "@/components/custom/visuals/overtaking-zone/overtaking-verdict";
+import LabelledSlider from "@/components/custom/visuals/shared/labelled-slider";
 
 interface IPositionModeProps {
 	startAngle: number;
@@ -33,7 +33,7 @@ export default function PositionMode({
 					showLabels
 					label={t("position.label", { angle })}
 				/>
-				<CourseSlider
+				<LabelledSlider
 					label={t("position.slider")}
 					value={angle}
 					min={0}

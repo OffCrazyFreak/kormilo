@@ -104,7 +104,7 @@
 			"title": "Predati ispit?",
 			"answered": "Odgovoreno je {answered} od {total}.",
 			"unanswered": "{unanswered, plural, one {# pitanje je} few {# pitanja su} other {# pitanja je}} bez odgovora. Pitanje bez odgovora broji se kao netočno.",
-			"flagged": "{flagged, plural, one {# pitanje je označeno} few {# pitanja su označena} other {# pitanja je označeno}}. Pitanje bez odgovora broji se kao netočno.",
+			"flagged": "{flagged, plural, one {# pitanje je označeno} few {# pitanja su označena} other {# pitanja je označeno}}.",
 			"unansweredAndFlagged": "{unanswered, plural, one {# pitanje je} few {# pitanja su} other {# pitanja je}} bez odgovora, a {flagged, plural, one {# pitanje je označeno} few {# pitanja su označena} other {# pitanja je označeno}}. Pitanje bez odgovora broji se kao netočno.",
 			"final": "Nakon predaje odgovori se više ne mogu mijenjati.",
 			"cancel": "Nastavi ispit",

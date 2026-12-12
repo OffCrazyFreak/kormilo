@@ -16,7 +16,7 @@ export function readOption<T extends string>(
 	return options.find((option) => option === value);
 }
 
-export interface INumberRange {
+interface INumberRange {
 	min: number;
 	max: number;
 	/** Rounds to this step, so the value lands on a position the slider can show. */

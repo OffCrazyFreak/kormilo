@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useTranslations } from "use-intl";
+import LabelledSlider from "@/components/custom/visuals/shared/labelled-slider";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
 import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
@@ -16,7 +17,6 @@ import {
 	computeSpeeds,
 	LOG_RANGE,
 } from "@/components/custom/visuals/speed-over-ground/sog-math";
-import SogSlider from "@/components/custom/visuals/speed-over-ground/sog-slider";
 import {
 	figureLabel,
 	summaryLine,
@@ -89,16 +89,18 @@ export default function SpeedOverGround({
 				/>
 
 				<div className="space-y-3">
-					<SogSlider
+					<LabelledSlider
 						label={t("logSlider")}
 						value={log}
-						range={LOG_RANGE}
+						{...LOG_RANGE}
+						display={formatKnots(log)}
 						onChange={setLog}
 					/>
-					<SogSlider
+					<LabelledSlider
 						label={t("currentSlider")}
 						value={drift}
-						range={CURRENT_RANGE}
+						{...CURRENT_RANGE}
+						display={formatKnots(drift)}
 						onChange={setDrift}
 					/>
 

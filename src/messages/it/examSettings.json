@@ -7,5 +7,15 @@
 		"label": "Dove sostieni l'esame?",
 		"hint": "Ti mostriamo cosa riferiscono le persone che si sono presentate in quell'ufficio.",
 		"unknown": "Non lo so ancora"
+	},
+	"passed": {
+		"title": "Esame superato",
+		"description": "Ferma il conto alla rovescia verso l'esame, il conteggio dei giorni di studio e i promemoria."
+	},
+	"examDate": {
+		"label": "Data dell'esame",
+		"hint": "Se la conosci già, contiamo quanti giorni mancano.",
+		"placeholder": "Scegli una data",
+		"clear": "Rimuovi la data"
 	}
 }

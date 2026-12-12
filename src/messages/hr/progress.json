@@ -6,7 +6,9 @@
 	"readiness": {
 		"title": "Spremnost za ispit",
 		"weakest": "Najslabije: <accent>{subject}</accent>",
-		"practiseWeakest": "Vježbaj najslabije"
+		"startHere": "Najprije ovo: <accent>{subject}</accent>",
+		"practiseWeakest": "Vježbaj najslabije",
+		"practiseFirst": "Vježbaj ovo prvo"
 	},
 	"stats": {
 		"title": "Pokrivenost i točnost",

@@ -19,6 +19,7 @@
 		"lastDaysHint": "Das ist für die letzten Tage am nützlichsten.",
 		"reviewDue": "Wiederhole, was fällig ist ({count, plural, one {{count} Frage} other {{count} Fragen}})",
 		"weakestSubject": "Das schwächste Fach üben",
+		"firstSubject": "Übe zuerst ein Fach ohne Ergebnis",
 		"warmUp": "Zehn Fragen zum Aufwärmen",
 		"mockExam": "Eine Probeprüfung",
 		"oralCards": "Karten zur mündlichen Prüfung",
@@ -35,7 +36,8 @@
 	"readiness": {
 		"title": "Prüfungsreife",
 		"overall": "Gesamt:",
-		"practiseWeakest": "Das Schwächste üben"
+		"practiseWeakest": "Das Schwächste üben",
+		"practiseFirst": "Übe das zuerst"
 	},
 	"today": {
 		"title": "HEUTE",

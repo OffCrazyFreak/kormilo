@@ -1,4 +1,5 @@
 import { useTranslations } from "use-intl";
+import { MIN_ANSWERS } from "@/lib/progress/readiness";
 import { cn } from "@/lib/utils";
 
 interface IReadinessExplainerProps {
@@ -16,7 +17,9 @@ export default function ReadinessExplainer({
 			<summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold text-ocean dark:text-[#4cc2ff]">
 				{t("title")}
 			</summary>
-			<p className="leading-relaxed text-muted-foreground">{t("text")}</p>
+			<p className="leading-relaxed text-muted-foreground">
+				{t("text", { min: MIN_ANSWERS })}
+			</p>
 		</details>
 	);
 }

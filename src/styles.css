@@ -332,6 +332,10 @@ pre code {
   * {
     @apply border-border outline-ring/50;
   }
+  /* RouteFocus moves focus here by script after a page change; a ring there would look like a bug. */
+  [data-route-focus]:focus {
+    outline: none;
+  }
   body {
     background-color: var(--background);
     color: var(--foreground);

@@ -37,6 +37,7 @@ export default function Speedometer({
 	const r = 84;
 	const circumference = 2 * Math.PI * r;
 	const arc = 0.75; // 270 degrees, gap centered at the bottom
+	// The arc spans y 18 to 176 of the 220 box; viewBox starts at -13 so it sits in the middle.
 	const trackLen = circumference * arc;
 	const target = trackLen * (value / 100);
 
@@ -44,7 +45,8 @@ export default function Speedometer({
 		<svg
 			width={size}
 			height={size}
-			viewBox="0 0 220 220"
+			viewBox="0 -13 220 220"
+			className="mx-auto block"
 			role="img"
 			aria-label={t("gaugeAria", { value })}
 		>
@@ -81,7 +83,7 @@ export default function Speedometer({
 			/>
 			<text
 				x="110"
-				y="104"
+				y="112"
 				textAnchor="middle"
 				fontSize="46"
 				fontFamily="var(--font-serif)"
@@ -91,7 +93,7 @@ export default function Speedometer({
 			</text>
 			<text
 				x="110"
-				y="132"
+				y="140"
 				textAnchor="middle"
 				fontSize="11"
 				letterSpacing="2"

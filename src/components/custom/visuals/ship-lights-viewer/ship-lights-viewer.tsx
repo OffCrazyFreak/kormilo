@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import { useTranslations } from "use-intl";
+import LabelledSlider from "@/components/custom/visuals/shared/labelled-slider";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
 import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
@@ -25,6 +26,16 @@ import {
 	VESSELS,
 	type VesselGroup,
 } from "@/components/custom/visuals/ship-lights-viewer/vessels";
+import { Label } from "@/components/ui/label";
+import {
+	Select,
+	SelectContent,
+	SelectGroup,
+	SelectItem,
+	SelectLabel,
+	SelectTrigger,
+	SelectValue,
+} from "@/components/ui/select";
 
 const FOCUSES = ["sectors", "power-driven", "sailing", "special"] as const;
 const VIEWS = ["bow", "starboard", "port", "stern", "beam"] as const;
@@ -83,7 +94,6 @@ export default function ShipLightsViewer({
 }: IShipLightsViewerProps) {
 	const t = useTranslations("visuals.ship-lights-viewer");
 	const selectId = useId();
-	const sliderId = useId();
 	const startVessel = vessel ?? (tow ? "towing" : undefined);
 	const [vesselId, setVesselId] = useState<VesselId>(
 		startVessel ?? "power-12-50m",
@@ -135,27 +145,35 @@ export default function ShipLightsViewer({
 	return (
 		<div className="space-y-4">
 			<div className="flex flex-col gap-2">
-				<label htmlFor={selectId} className="text-[0.82rem] font-semibold">
+				<Label htmlFor={selectId} className="text-[0.82rem] font-semibold">
 					{t("vesselLabel")}
-				</label>
-				<select
-					id={selectId}
+				</Label>
+				<Select
 					value={vesselId}
-					onChange={(event) => setVesselId(event.target.value as VesselId)}
-					className="min-h-11 w-full rounded-xl border border-ink/20 bg-paper px-3 text-[0.92rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
+					onValueChange={(next) => setVesselId(next as VesselId)}
 				>
-					{groups.map((group) => (
-						<optgroup key={group} label={t(`groups.${group}`)}>
-							{listed
-								.filter((id) => VESSELS[id].group === group)
-								.map((id) => (
-									<option key={id} value={id}>
-										{t(`vessels.${id}.name`)}
-									</option>
-								))}
-						</optgroup>
-					))}
-				</select>
+					<SelectTrigger
+						id={selectId}
+						className="min-h-11 w-full rounded-xl border-ink/20 bg-paper px-3 text-[0.92rem] shadow-none dark:bg-paper dark:hover:bg-paper"
+					>
+						<SelectValue />
+					</SelectTrigger>
+
+					<SelectContent>
+						{groups.map((group) => (
+							<SelectGroup key={group}>
+								<SelectLabel>{t(`groups.${group}`)}</SelectLabel>
+								{listed
+									.filter((id) => VESSELS[id].group === group)
+									.map((id) => (
+										<SelectItem key={id} value={id} className="min-h-11">
+											{t(`vessels.${id}.name`)}
+										</SelectItem>
+									))}
+							</SelectGroup>
+						))}
+					</SelectContent>
+				</Select>
 			</div>
 
 			{towing && (
@@ -191,24 +209,15 @@ export default function ShipLightsViewer({
 					<SectorDiagram bearing={bearing} />
 				</div>
 
-				<div className="md:col-span-2">
-					<label
-						htmlFor={sliderId}
-						className="flex justify-between text-[0.82rem]"
-					>
-						<span>{t("orbitSlider")}</span>
-						<span className="font-mono">{Math.round(bearing)}°</span>
-					</label>
-					<input
-						id={sliderId}
-						type="range"
-						min={0}
-						max={359}
-						value={bearing}
-						onChange={(event) => setBearing(Number(event.target.value))}
-						className="mt-1 w-full accent-[#ffb43c]"
-					/>
-				</div>
+				<LabelledSlider
+					label={t("orbitSlider")}
+					value={bearing}
+					min={0}
+					max={359}
+					display={`${Math.round(bearing)}°`}
+					onChange={setBearing}
+					className="[--slider-accent:#ffb43c] md:col-span-2"
+				/>
 			</div>
 
 			<StatusBox className="text-[0.9rem] leading-relaxed">

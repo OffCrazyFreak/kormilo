@@ -12,6 +12,7 @@ import {
 	POINT_A,
 } from "@/components/custom/visuals/bearing-fix/rule-layout";
 import RuleSteps from "@/components/custom/visuals/bearing-fix/rule-steps";
+import LabelledSlider from "@/components/custom/visuals/shared/labelled-slider";
 
 interface IRuleModeProps {
 	example: IRuleExample;
@@ -38,22 +39,14 @@ export default function RuleMode({ example }: IRuleModeProps) {
 					showDistances
 					onDragX={moveTo}
 				/>
-				<label className="block space-y-1">
-					<span className="flex justify-between text-[0.85rem] text-ink/80">
-						<span>{t("moveBoat")}</span>
-						<span className="font-mono font-semibold text-ink">
-							{formatClock(example.startMinutes + minute)}
-						</span>
-					</span>
-					<input
-						type="range"
-						min={-MINUTES_BEFORE}
-						max={max}
-						value={minute}
-						onChange={(event) => setMinute(Number(event.target.value))}
-						className="min-h-11 w-full accent-ink"
-					/>
-				</label>
+				<LabelledSlider
+					label={t("moveBoat")}
+					value={minute}
+					min={-MINUTES_BEFORE}
+					max={max}
+					display={formatClock(example.startMinutes + minute)}
+					onChange={setMinute}
+				/>
 			</div>
 
 			<RuleSteps example={example} minute={minute} />

@@ -20,6 +20,7 @@ export default function ReadinessPanel({ readiness }: IReadinessPanelProps) {
 	const labelText = useTranslations("readiness.label");
 	const weakest = readiness.weakest;
 	const showWeakest = readiness.subjects.length > 1 && weakest !== null;
+	const startHere = weakest?.label === "premalo-podataka";
 
 	return (
 		<section
@@ -36,7 +37,7 @@ export default function ReadinessPanel({ readiness }: IReadinessPanelProps) {
 
 			{showWeakest && weakest && (
 				<p className="mt-1 text-[0.95rem]">
-					{t.rich("weakest", {
+					{t.rich(startHere ? "startHere" : "weakest", {
 						subject:
 							course.subjectLabels[weakest.id as ReadinessSubjectId] ??
 							weakest.id,
@@ -73,7 +74,7 @@ export default function ReadinessPanel({ readiness }: IReadinessPanelProps) {
 							length: 10,
 						}}
 					>
-						{t("practiseWeakest")}
+						{t(startHere ? "practiseFirst" : "practiseWeakest")}
 					</Link>
 				</Button>
 			)}

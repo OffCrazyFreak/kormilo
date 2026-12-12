@@ -19,7 +19,7 @@ export default function SwitchRow({
 	const id = useId();
 
 	return (
-		<div className="flex items-start justify-between gap-4 rounded-2xl border border-border p-4">
+		<div className="flex items-start justify-between gap-4">
 			<label htmlFor={id} className="min-w-0 cursor-pointer">
 				<span className="block text-[0.95rem] font-semibold">{title}</span>
 				<span className="mt-1 block text-[0.85rem] leading-snug text-muted-foreground">

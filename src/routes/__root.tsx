@@ -11,6 +11,7 @@ import { IntlProvider } from "use-intl";
 import ThemeSync from "@/components/custom/app-shell/theme-sync";
 import TanStackQueryDevtools from "@/components/custom/devtools/query-devtools-plugin";
 import BackToTopButton from "@/components/custom/layout/back-to-top-button";
+import RouteFocus from "@/components/custom/layout/route-focus";
 import RequestPersistentStorage from "@/components/custom/pwa/request-persistent-storage";
 import ServiceWorkerRegistration from "@/components/custom/pwa/service-worker-registration";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -163,6 +164,7 @@ function RootDocument({ children }: IRootDocumentProps) {
 						<TooltipProvider>
 							<AnalyticsBridge />
 							<ThemeSync />
+							<RouteFocus />
 							{children}
 							<BackToTopButton />
 							<ServiceWorkerRegistration />

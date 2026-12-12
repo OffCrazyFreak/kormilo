@@ -5,6 +5,7 @@ import {
 	spell,
 } from "@/components/custom/visuals/phonetic-alphabet/phonetic-data";
 import StatusBox from "@/components/custom/visuals/shared/status-box";
+import { Input } from "@/components/ui/input";
 
 /** Type any word and see it spelled with code words. */
 export default function SpellInput() {
@@ -18,12 +19,12 @@ export default function SpellInput() {
 			<label htmlFor={id} className="text-[0.85rem] font-semibold">
 				{t("label")}
 			</label>
-			<input
+			<Input
 				id={id}
 				value={text}
 				maxLength={24}
 				onChange={(event) => setText(event.target.value)}
-				className="min-h-11 w-full rounded-xl border border-ink/20 bg-paper px-3 text-[0.95rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
+				className="h-11 rounded-xl border-ink/20 bg-paper px-3 text-[0.95rem] shadow-none md:text-[0.95rem] dark:bg-paper"
 			/>
 			<ol className="flex list-none flex-wrap gap-2 p-0" aria-live="polite">
 				{spelled

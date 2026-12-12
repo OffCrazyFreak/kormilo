@@ -18,6 +18,8 @@
 		"description": "Svaki dan ti pošaljemo obavijest da se vratiš učenju, sve dok ne položiš ispit. Vrijeme možeš promijeniti, a obavijest ugasiti kad god želiš.",
 		"switchLabel": "Dnevni podsjetnik",
 		"timeLabel": "Vrijeme podsjetnika",
+		"hoursLabel": "Sati",
+		"minutesLabel": "Minute",
 		"timeZone": "Vrijeme vrijedi u tvojoj vremenskoj zoni: {zone}.",
 		"on": "Podsjetnik stiže svaki dan u {time}.",
 		"unsupported": "Ovaj preglednik ne podržava obavijesti.",

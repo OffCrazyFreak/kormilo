@@ -204,7 +204,6 @@ const terms: IGlossaryTerm[] = [
 		id: "tipka-mob",
 		area: "karte-navigacija",
 		term: "tipka MOB",
-		aka: ["MOB"],
 		definition:
 			"Tipka na GPS-u (ako je uređaj ima) kojom označiš poziciju gdje je osoba pala u more. Pritisneš je u manevru čovjek u moru.",
 		lesson: "covjek-u-moru",

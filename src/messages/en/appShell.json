@@ -40,11 +40,7 @@
 		"detail": {
 			"A": "From age 15. Boat up to 7 m and 15 kW, up to 6 NM from the coast.",
 			"B": "From age 16. Boats up to 15 m and yachts up to 18 m, up to 12 NM. Also covers everything in A."
-		},
-		"examDate": "Exam date",
-		"examDateHint": "If you already know it, we count how many days are left.",
-		"passed": "Exam passed",
-		"passedHint": "Ends the countdown to the exam and the tracking of study days."
+		}
 	},
 	"levelSheet": {
 		"title": "Which category are you studying for?",

@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { LifeBuoy, LogOut, UserRound } from "lucide-react";
+import { useRef } from "react";
 import { useTranslations } from "use-intl";
 import LanguageMenuItems from "@/components/custom/layout/language-menu-items";
 import useIsLanding from "@/components/custom/layout/use-is-landing";
@@ -39,11 +40,19 @@ export default function AccountMenuContent({
 	const tLanguage = useTranslations("languageSwitch");
 	const tContact = useTranslations("contact");
 	const isLanding = useIsLanding();
+	// Set by the Račun link, so closing the menu does not pull focus back to its trigger after the new page took it.
+	const linkChosen = useRef(false);
 
 	return (
 		<DropdownMenuContent
 			side={side}
 			align="end"
+			onCloseAutoFocus={(event) => {
+				if (linkChosen.current) {
+					event.preventDefault();
+					linkChosen.current = false;
+				}
+			}}
 			// The menu is drawn outside the landing's light wrapper, so it needs the class itself.
 			className={cn("w-64 rounded-2xl p-1.5", isLanding && "force-light")}
 		>
@@ -57,7 +66,12 @@ export default function AccountMenuContent({
 			<DropdownMenuSeparator />
 
 			<DropdownMenuItem asChild className={MENU_ITEM}>
-				<Link to="/racun">
+				<Link
+					to="/racun"
+					onClick={() => {
+						linkChosen.current = true;
+					}}
+				>
 					<UserRound aria-hidden="true" />
 					{t("account")}
 				</Link>

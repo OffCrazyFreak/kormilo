@@ -1,7 +1,7 @@
 {
 	"explainer": {
 		"title": "How do we calculate this?",
-		"text": "For each subject we look at your last 20 first answers from practice and mock exams (questions inside lessons do not count) and how many questions you have already seen. The rating is Ready with at least 85% correct and 80% of questions seen. The exam is taken by subject, so the overall estimate follows the weakest one."
+		"text": "For each subject we look at your last 20 first answers from practice and mock exams (questions inside lessons do not count) and how many questions you have already seen. The rating is Ready with at least 85% correct and 80% of questions seen. The exam is taken by subject, so the overall estimate follows the weakest one and becomes Ready only once every subject is measured, with at least {min} answers."
 	},
 	"label": {
 		"premalo-podataka": "Too little data",
@@ -11,5 +11,6 @@
 	},
 	"accuracy": "{percent}%",
 	"target": "Target for Ready",
-	"weakest": "Weakest."
+	"weakest": "Weakest.",
+	"startHere": "Start here."
 }

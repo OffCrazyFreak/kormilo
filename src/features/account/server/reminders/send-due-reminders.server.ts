@@ -16,7 +16,7 @@ import type {
 import { reminderMessage } from "@/features/account/server/reminders/reminder-message";
 import { LOCALES, type Locale } from "@/lib/i18n/locales";
 
-// One run stays well inside the function time limit; learners left over are picked up by the next run, which is 30 minutes later.
+// One run stays well inside the function time limit; learners left over are picked up by the next run, which is 15 minutes later.
 const MAX_PER_RUN = 300;
 const BATCH_SIZE = 25;
 

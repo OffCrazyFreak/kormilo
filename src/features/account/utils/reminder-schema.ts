@@ -5,8 +5,8 @@ export const DEFAULT_REMINDER_TIME = "08:30";
 
 export const DEFAULT_TIME_ZONE = "Europe/Zagreb";
 
-// The scheduled job runs every half hour, so only :00 and :30 can be honoured.
-export const REMINDER_TIME_PATTERN = /^([01]\d|2[0-3]):(00|30)$/;
+// The scheduled job runs every quarter hour, so only :00, :15, :30 and :45 can be honoured.
+const REMINDER_TIME_PATTERN = /^([01]\d|2[0-3]):(00|15|30|45)$/;
 
 function isTimeZone(value: string): boolean {
 	try {
@@ -71,8 +71,6 @@ export interface IReminderSettings {
 	enabled: boolean;
 	timeOfDay: string;
 	timeZone: string;
-	// The learner marked the exam as passed, so reminders have stopped for good.
-	passed: boolean;
 	// The server has no push keys, so the switch cannot work and the card says so.
 	available: boolean;
 	// The push addresses the server holds for this learner, so the card can tell whether this browser is among them.

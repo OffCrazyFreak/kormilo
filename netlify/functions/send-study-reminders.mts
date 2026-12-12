@@ -34,5 +34,5 @@ export default async function sendStudyReminders(): Promise<Response> {
 }
 
 export const config = {
-	schedule: "*/30 * * * *",
+	schedule: "*/15 * * * *",
 };

@@ -1,9 +1,10 @@
-import { useId, useState } from "react";
+import { useState } from "react";
 import { useTranslations } from "use-intl";
 import {
 	MAESTRAL_START_HOUR,
 	maestralStrength,
 } from "@/components/custom/visuals/adriatic-winds/winds";
+import LabelledSlider from "@/components/custom/visuals/shared/labelled-slider";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
 
 const HOURS = Array.from({ length: 61 }, (_, index) => 6 + index * 0.25);
@@ -28,7 +29,6 @@ function periodAt(hour: number): DayPeriod {
 
 /** Drag the clock through a summer day and watch the maestral rise and fall. */
 export default function MaestralDay() {
-	const sliderId = useId();
 	const t = useTranslations("visuals.adriatic-winds.day");
 	const [hour, setHour] = useState(14);
 	const path = HOURS.map(
@@ -85,22 +85,15 @@ export default function MaestralDay() {
 					fill={PALETTE.sun}
 				/>
 			</svg>
-			<label htmlFor={sliderId} className="flex justify-between text-[0.82rem]">
-				<span>{t("hour")}</span>
-				<span className="font-mono">
-					{String(Math.floor(hour)).padStart(2, "0")}:
-					{hour % 1 === 0.5 ? "30" : "00"}
-				</span>
-			</label>
-			<input
-				id={sliderId}
-				type="range"
+			<LabelledSlider
+				label={t("hour")}
+				value={hour}
 				min={6}
 				max={21}
 				step={0.5}
-				value={hour}
-				onChange={(event) => setHour(Number(event.target.value))}
-				className="w-full accent-[#ffb43c]"
+				display={`${String(Math.floor(hour)).padStart(2, "0")}:${hour % 1 === 0.5 ? "30" : "00"}`}
+				onChange={setHour}
+				className="[--slider-accent:#ffb43c]"
 			/>
 			<p className="text-[0.9rem]" aria-live="polite">
 				{description}

@@ -10,6 +10,7 @@ import {
 	PEOPLE_LOCAL,
 	placeOnBoat,
 } from "@/components/custom/visuals/fire-wind/fire-wind-geometry";
+import LabelledSlider from "@/components/custom/visuals/shared/labelled-slider";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
 import {
 	readBoolean,
@@ -84,19 +85,14 @@ export default function FireWind({
 						hideAnswer={false}
 						label={t("planLabel", { turn, smoky: smoky ? "yes" : "no" })}
 					/>
-					<label className="block text-[0.82rem]">
-						<span className="mb-1 flex justify-between">
-							<span>{t("turnLabel")}</span>
-							<span className="font-mono">{turn}°</span>
-						</span>
-						<input
-							type="range"
-							{...HEADING_RANGE}
-							value={turn}
-							onChange={(event) => setTurn(Number(event.target.value))}
-							className="h-11 w-full accent-ocean"
-						/>
-					</label>
+					<LabelledSlider
+						label={t("turnLabel")}
+						value={turn}
+						{...HEADING_RANGE}
+						display={`${turn}°`}
+						onChange={setTurn}
+						className="[--slider-accent:var(--ocean)]"
+					/>
 					<p
 						aria-live="polite"
 						className={cn(

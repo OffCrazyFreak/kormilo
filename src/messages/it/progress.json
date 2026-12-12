@@ -6,7 +6,9 @@
 	"readiness": {
 		"title": "Preparazione all'esame",
 		"weakest": "La più debole: <accent>{subject}</accent>",
-		"practiseWeakest": "Esercitati sulla più debole"
+		"startHere": "Inizia da qui: <accent>{subject}</accent>",
+		"practiseWeakest": "Esercitati sulla più debole",
+		"practiseFirst": "Esercitati prima su questo"
 	},
 	"stats": {
 		"title": "Copertura e precisione",

@@ -6,7 +6,9 @@
 	"readiness": {
 		"title": "Prüfungsreife",
 		"weakest": "Am schwächsten: <accent>{subject}</accent>",
-		"practiseWeakest": "Das Schwächste üben"
+		"startHere": "Fang hier an: <accent>{subject}</accent>",
+		"practiseWeakest": "Das Schwächste üben",
+		"practiseFirst": "Übe das zuerst"
 	},
 	"stats": {
 		"title": "Abdeckung und Trefferquote",

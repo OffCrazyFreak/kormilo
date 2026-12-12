@@ -19,6 +19,7 @@
 		"lastDaysHint": "This is the most useful thing for the last days.",
 		"reviewDue": "Review what is due ({count, plural, one {{count} question} other {{count} questions}})",
 		"weakestSubject": "Practise your weakest subject",
+		"firstSubject": "Practise a subject with no results first",
 		"warmUp": "Ten warm-up questions",
 		"mockExam": "One mock exam",
 		"oralCards": "Oral cards",
@@ -35,7 +36,8 @@
 	"readiness": {
 		"title": "Readiness",
 		"overall": "Overall:",
-		"practiseWeakest": "Practise the weakest"
+		"practiseWeakest": "Practise the weakest",
+		"practiseFirst": "Practise this first"
 	},
 	"today": {
 		"title": "TODAY",

@@ -8,7 +8,7 @@ Sentry shows errors from real visitors, in the browser and on the server, with t
 - Tracing: 100% of traces locally, 10% in production (`tracesSampleRate` in `src/lib/monitoring/init-options.ts`).
 - Source maps, uploaded by the build, so a production stack trace is readable.
 - No IP address, user details, cookies, query strings, request or response bodies, database query data or local variables, and of the request headers only `User-Agent` (the browser type) (`dataCollection` in `src/lib/monitoring/init-options.ts`, where every key is set because an omitted one defaults to collecting), because the app is anonymous-first. The Sentry project also has "Prevent Storing of IP Addresses" on.
-- Two kinds of error are ignored on purpose: `AbortError` (a tap during a page transition) and `UnauthorizedError` (a visitor whose session ended).
+- Three kinds of error are ignored on purpose: `AbortError` (a tap during a page transition), `UnauthorizedError` (a visitor whose session ended) and the failed code load of a tab that was open during a deploy ("Failed to fetch dynamically imported module", "error loading dynamically imported module", "Importing a module script failed"). A plain "Failed to fetch" from our own API is still reported. Trade-off: a release that breaks a code chunk for every visitor now produces no Sentry event for those messages, so check the site after each deploy.
 
 Session Replay, logs and metrics are off on purpose: replay records what a visitor does, which needs a privacy text first, and the free plan has 50 replays a month.
 

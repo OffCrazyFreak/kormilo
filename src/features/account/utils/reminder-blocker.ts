@@ -16,10 +16,6 @@ export interface IBrowserPush {
 }
 
 function settingsBlocker(settings: IReminderSettings): ReminderBlocker | null {
-	if (settings.passed) {
-		return "passed";
-	}
-
 	// A learner whose reminder is already on keeps the switch even when the server lost its keys, so they can turn it off.
 	if (!settings.available && !settings.enabled) {
 		return "unavailable";
@@ -48,9 +44,15 @@ function browserBlocker(
 	return enabled ? null : offBlocker(browser);
 }
 
+/** `passed` comes from the progress on this device, not from the saved settings, so the switch for it hides the reminder at once. */
 export function reminderBlocker(
 	settings: IReminderSettings,
 	browser: IBrowserPush,
+	passed: boolean,
 ): ReminderBlocker | null {
+	if (passed) {
+		return "passed";
+	}
+
 	return settingsBlocker(settings) ?? browserBlocker(settings.enabled, browser);
 }

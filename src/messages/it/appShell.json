@@ -40,11 +40,7 @@
 		"detail": {
 			"A": "Da 15 anni. Barca fino a 7 m e 15 kW, fino a 6 NM dalla costa.",
 			"B": "Da 16 anni. Barche fino a 15 m e yacht fino a 18 m, fino a 12 NM. Comprende anche tutto ciò che è in A."
-		},
-		"examDate": "Data dell'esame",
-		"examDateHint": "Se la conosci già, contiamo quanti giorni mancano.",
-		"passed": "Esame superato",
-		"passedHint": "Ferma il conto alla rovescia verso l'esame e il conteggio dei giorni di studio."
+		}
 	},
 	"levelSheet": {
 		"title": "Per quale categoria studi?",

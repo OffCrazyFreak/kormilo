@@ -1,10 +1,5 @@
 import { and, desc, eq, notInArray, sql } from "drizzle-orm";
-import {
-	pushSubscription,
-	studyReminder,
-	user,
-	userProfile,
-} from "@/db/schema";
+import { pushSubscription, studyReminder, user } from "@/db/schema";
 import type { AppDatabase } from "@/db/types";
 import {
 	dueReminderDay,
@@ -20,7 +15,6 @@ interface IStoredReminder {
 	enabled: boolean;
 	timeOfDay: string;
 	timeZone: string;
-	passed: boolean;
 }
 
 /** The push addresses saved for the learner. */
@@ -36,7 +30,7 @@ export async function readEndpoints(
 	return rows.map((row) => row.endpoint);
 }
 
-/** The saved settings, or the defaults for a learner who never opened the card; the passed flag comes from the profile. */
+/** The saved settings, or the defaults for a learner who never opened the card. */
 export async function readReminder(
 	db: AppDatabase,
 	userId: string,
@@ -46,11 +40,9 @@ export async function readReminder(
 			enabled: sql<number>`coalesce(${studyReminder.enabled}, 0)`,
 			timeOfDay: sql<string>`coalesce(${studyReminder.timeOfDay}, ${DEFAULT_REMINDER_TIME})`,
 			timeZone: sql<string>`coalesce(${studyReminder.timeZone}, ${DEFAULT_TIME_ZONE})`,
-			passedAt: userProfile.passedAt,
 		})
 		.from(user)
 		.leftJoin(studyReminder, eq(studyReminder.userId, user.id))
-		.leftJoin(userProfile, eq(userProfile.userId, user.id))
 		.where(eq(user.id, userId))
 		.limit(1);
 
@@ -62,7 +54,6 @@ export async function readReminder(
 		enabled: Boolean(row.enabled),
 		timeOfDay: row.timeOfDay,
 		timeZone: row.timeZone,
-		passed: Boolean(row.passedAt),
 	};
 }
 

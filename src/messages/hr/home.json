@@ -19,6 +19,7 @@
 		"lastDaysHint": "Ovo je najkorisnije za posljednje dane.",
 		"reviewDue": "Ponovi što je na redu ({count, plural, one {{count} pitanje} few {{count} pitanja} other {{count} pitanja}})",
 		"weakestSubject": "Vježbaj najslabiji predmet",
+		"firstSubject": "Najprije vježbaj predmet bez rezultata",
 		"warmUp": "Deset pitanja za zagrijavanje",
 		"mockExam": "Jedan probni ispit",
 		"oralCards": "Usmene kartice",
@@ -35,7 +36,8 @@
 	"readiness": {
 		"title": "Spremnost",
 		"overall": "Ukupno:",
-		"practiseWeakest": "Vježbaj najslabije"
+		"practiseWeakest": "Vježbaj najslabije",
+		"practiseFirst": "Vježbaj ovo prvo"
 	},
 	"today": {
 		"title": "DANAS",

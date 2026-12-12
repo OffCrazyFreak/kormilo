@@ -254,8 +254,7 @@ Notes:
 ### Review
 
 - Give every PR one Sonnet `reviewer` before opening it.
-- Run the CodeRabbit CLI locally on every change of 5,000+ changed lines, or on auth, security, personal data or migrations, alongside the Sonnet reviewer.
-- For a release into `main`, run one Sonnet high `reviewer` per app area plus the CodeRabbit CLI one folder at a time with `--dir`, wait for all of them, and report any part left unreviewed.
+- For a release into `main`, run one Sonnet high `reviewer` per app area, wait for all of them, and report any part left unreviewed.
 
 ### Merging
 
@@ -267,7 +266,7 @@ Notes:
 
 ### Models
 
-- Run the orchestrator and `coder` on Opus medium, `reviewer` and `researcher` on Sonnet high, and `search` on Sonnet medium.
+- Run the orchestrator on Opus medium; every delegated agent runs on Sonnet or Haiku, never Opus: `coder`, `reviewer` and `researcher` on Sonnet high (pass `model: sonnet`, since the `coder` type defaults to Opus), `search` on Sonnet medium, and light read-only audits on Haiku.
 - In Codex, use the default model at medium effort for every role.
 - Keep Fast Mode off for every agent.
 

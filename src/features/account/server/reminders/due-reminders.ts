@@ -1,4 +1,4 @@
-// The job runs every half hour; a run that is late or skipped still catches the reminder for a few hours, also across local midnight.
+// The job runs every quarter hour; a run that is late or skipped still catches the reminder for a few hours, also across local midnight.
 const CATCH_UP_MINUTES = 180;
 
 interface IReminderSchedule {

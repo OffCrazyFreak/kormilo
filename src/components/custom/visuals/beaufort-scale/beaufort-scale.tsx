@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useState } from "react";
 import { useTranslations } from "use-intl";
 import {
 	FORCES,
@@ -11,6 +11,7 @@ import {
 	readOption,
 	type VisualProps,
 } from "@/components/custom/visuals/shared/visual-props";
+import VisualSlider from "@/components/custom/visuals/shared/visual-slider";
 
 const MODES = ["explore"] as const;
 
@@ -37,7 +38,6 @@ export default function BeaufortScale({
 	hideAnswer = false,
 }: IBeaufortScaleProps) {
 	const t = useTranslations("visuals.beaufort-scale");
-	const sliderId = useId();
 	const [force, setForce] = useState(Math.round(value));
 	const level = FORCES[force] ?? 0;
 
@@ -74,17 +74,12 @@ export default function BeaufortScale({
 				</div>
 				<p className="font-mono text-[0.95rem]">{t(`levels.${level}.speed`)}</p>
 
-				<label htmlFor={sliderId} className="sr-only">
-					{t("slider")}
-				</label>
-				<input
-					id={sliderId}
-					type="range"
+				<VisualSlider
+					aria-label={t("slider")}
 					min={0}
 					max={12}
 					value={force}
-					onChange={(event) => setForce(Number(event.target.value))}
-					className="w-full accent-ink"
+					onValueChange={setForce}
 				/>
 				<div className="flex justify-between font-mono text-[0.7rem] text-ink/60">
 					<span>0</span>

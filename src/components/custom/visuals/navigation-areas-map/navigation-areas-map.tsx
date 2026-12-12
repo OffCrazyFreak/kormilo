@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useState } from "react";
 import { useTranslations } from "use-intl";
 import AreasChart from "@/components/custom/visuals/navigation-areas-map/areas-chart";
 import {
@@ -9,6 +9,7 @@ import {
 	CERTIFICATE_AREAS,
 	certificateFor,
 } from "@/components/custom/visuals/navigation-areas-map/navigation-areas";
+import LabelledSlider from "@/components/custom/visuals/shared/labelled-slider";
 import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
 	readBoolean,
@@ -64,7 +65,6 @@ export default function NavigationAreasMap({
 	hideAnswer = false,
 }: INavigationAreasMapProps) {
 	const t = useTranslations("visuals.navigation-areas-map");
-	const sliderId = useId();
 	const [distance, setDistance] = useState(highlight ? middleOf(highlight) : 2);
 	const area = areaAt(distance);
 	const licence = certificateFor(area);
@@ -91,24 +91,14 @@ export default function NavigationAreasMap({
 					rings={rings}
 				/>
 
-				<label
-					htmlFor={sliderId}
-					className="flex justify-between text-[0.85rem] font-medium"
-				>
-					<span>{t("sliderLabel")}</span>
-					<span className="font-mono">
-						{distance <= 0 ? t("inHarbour") : t("distance", { distance })}
-					</span>
-				</label>
-				<input
-					id={sliderId}
-					type="range"
+				<LabelledSlider
+					label={t("sliderLabel")}
+					value={distance}
 					min={0}
 					max={25}
 					step={0.1}
-					value={distance}
-					onChange={(event) => setDistance(Number(event.target.value))}
-					className="w-full accent-ink"
+					display={distance <= 0 ? t("inHarbour") : t("distance", { distance })}
+					onChange={setDistance}
 				/>
 			</div>
 

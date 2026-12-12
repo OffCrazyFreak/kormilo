@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { useTranslations } from "use-intl";
-import DepthSlider from "@/components/custom/visuals/anchoring-scope/depth-slider";
 import {
 	boatShareOfRadius,
 	DEFAULT_DEPTH,
 	DEPTH_RANGE,
+	formatMetres,
 	WEATHERS,
 	type Weather,
 } from "@/components/custom/visuals/anchoring-scope/scope";
@@ -15,6 +15,7 @@ import {
 	type StepId,
 } from "@/components/custom/visuals/anchoring-scope/steps";
 import SwingCircle from "@/components/custom/visuals/anchoring-scope/swing-circle";
+import LabelledSlider from "@/components/custom/visuals/shared/labelled-slider";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
 import ResetButton from "@/components/custom/visuals/shared/reset-button";
 import StatusBox from "@/components/custom/visuals/shared/status-box";
@@ -73,7 +74,13 @@ export default function AnchoringScope({
 
 	return (
 		<div className="space-y-4">
-			<DepthSlider value={depth} onChange={setDepth} />
+			<LabelledSlider
+				label={t("depthSlider")}
+				value={depth}
+				{...DEPTH_RANGE}
+				display={formatMetres(depth)}
+				onChange={setDepth}
+			/>
 			<OptionButtons
 				label={t("weather.label")}
 				options={WEATHER_OPTIONS.map(({ value, labelKey }) => ({
